@@ -16,11 +16,11 @@ const resume="/Rishavendra-Sharma.pdf";
 const github="https://github.com/Rishabh02104";
 const linkedin="https://www.linkedin.com/in/rishavendra-sharma-94b8ba286/";
 const projectLinks:Record<string,{pin:string;repo:string;demo?:string;figure:string}>={
-  "CareerForge.AI":{pin:"CareerForge.AI",repo:"Careerforge-ai",demo:"careerforge-ai-red",figure:"Paper trail"},
-  "Infrastructure Intelligence":{pin:"Road detection",repo:"drone-binary-terrain-mapping",demo:"roadmap-road-measurement",figure:"Contour survey"},
-  "Secure Voting System":{pin:"Secure voting",repo:"secure-voting",demo:"secure-voting-iota",figure:"Visual shares"},
+  "CareerForge.AI":{pin:"CareerForge.AI",repo:"Careerforge-ai",demo:"https://careerforge-ai-red.vercel.app/",figure:"Paper trail"},
+  "Infrastructure Intelligence":{pin:"Road detection",repo:"drone-binary-terrain-mapping",demo:"https://roadmap-road-measurement.streamlit.app/",figure:"Contour survey"},
+  "Secure Voting System":{pin:"Secure voting",repo:"secure-voting",demo:"https://secure-voting-iota.vercel.app/",figure:"Visual shares"},
   "HireFlow":{pin:"HireFlow",repo:"HireFlow",figure:"Hiring funnel"},
-  "AI Job Agent":{pin:"AI Job Agent",repo:"AI_Job_Agent",demo:"frontend-two-sigma-88",figure:"Agent network"}
+  "AI Job Agent":{pin:"AI Job Agent",repo:"AI_Job_Agent",demo:"https://frontend-two-sigma-88.vercel.app/",figure:"Agent network"}
 };
 const projects=studies.filter(s=>s.group==="Projects").map(s=>({...s,...projectLinks[s.name]}));
 const kaggle=studies.filter(s=>s.group==="Kaggle");
@@ -155,7 +155,7 @@ export default function Home(){
             </div>
             <div>
               <h3>Projects</h3>
-              {projects.map(item=><a className="recruiter-project" key={item.name} href={item.demo?"https://"+item.demo+".vercel.app/":github+"/"+item.repo} target="_blank" rel="noopener noreferrer">
+              {projects.map(item=><a className="recruiter-project" key={item.name} href={item.demo??github+"/"+item.repo} target="_blank" rel="noopener noreferrer">
                 <span>{item.name}<small>{item.field} / {item.demo?"Live app":"GitHub"}</small></span><ArrowUpRight size={17}/>
               </a>)}
             </div>
@@ -214,7 +214,7 @@ export default function Home(){
                 <h3>{item.name}</h3>
                 <div className="project-links">
                   <a href={github+"/"+item.repo} target="_blank" rel="noopener noreferrer">GitHub <ArrowUpRight size={16}/></a>
-                  {item.demo&&<a href={"https://"+item.demo+".vercel.app/"} target="_blank" rel="noopener noreferrer">Open live app <ArrowUpRight size={16}/></a>}
+                  {item.demo&&<a href={item.demo} target="_blank" rel="noopener noreferrer">Open live app <ArrowUpRight size={16}/></a>}
                 </div>
                 <h4>{item.question}</h4>
                 <p>{item.approach}</p>
